@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120" role="img" aria-label="HeavyScan Logo">
+  <defs>
+    <linearGradient id="hsGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#39d353"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="hsGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="174" height="114" rx="22" fill="#0b1220" stroke="#1e293b" stroke-width="3"/>
+  <rect x="7" y="7" width="166" height="106" rx="18" fill="none" stroke="url(#hsGrad)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g filter="url(#hsGlow)" transform="translate(-752, -96)">
+    <rect x="770" y="112" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="112" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="770" y="125" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="125" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="770" y="138" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="138" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="770" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="770" y="164" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="164" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="770" y="177" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="177" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="770" y="190" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="822" y="190" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="783" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="796" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="809" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="861" y="112" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="874" y="112" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="887" y="112" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="900" y="112" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="848" y="125" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="848" y="138" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="861" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="874" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="887" y="151" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="900" y="164" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="900" y="177" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="848" y="190" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="861" y="190" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="874" y="190" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+    <rect x="887" y="190" width="11" height="11" rx="2" fill="url(#hsGrad)"/>
+  </g>
+</svg>

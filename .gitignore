@@ -1,0 +1,25 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# OS / Editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Temporary build / debug renders
+tmp/
+build/
+dist/
+*.log
