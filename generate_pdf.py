@@ -66,20 +66,14 @@ def format_inline_code(text: str) -> str:
 
 
 def render_header(c: canvas.Canvas, page: dict) -> float:
-    """Renderiza o cabeçalho com badge laranja AI FDE, título e marca HeavyScan."""
-    top_y = PAGE_H - 28.0
+    """Renderiza o cabeçalho com badge laranja AI FDE, título e a logo oficial HeavyScan."""
+    top_y = PAGE_H - 22.0
 
-    # Marca HeavyScan discreta e elegante no canto superior direito
-    logo_w = 27.0
+    # Logo oficial HeavyScan em destaque no canto superior direito
+    logo_w = 58.0
     logo_x = PAGE_W - MARGIN_X - logo_w
-    logo_y = top_y - 19.0
+    logo_y = top_y - 31.0
     draw_heavyscan_logo(c, logo_x, logo_y, logo_w)
-    c.setFillColor(HexColor("#0B1220"))
-    c.setFont("SansBold", 7.4)
-    c.drawRightString(logo_x - 5.0, logo_y + 10.0, "HEAVYSCAN")
-    c.setFillColor(MUTED)
-    c.setFont("Sans", 6.5)
-    c.drawRightString(logo_x - 5.0, logo_y + 2.2, "EDIÇÃO PT-BR")
 
     # Badge laranja "AI FDE"
     badge_text = "AI FDE"
@@ -87,7 +81,7 @@ def render_header(c: canvas.Canvas, page: dict) -> float:
     bw = pdfmetrics.stringWidth(badge_text, "SansBold", 15.5) + 14.0
     bh = 23.0
     bx = MARGIN_X
-    by = top_y - bh + 2.0
+    by = top_y - bh - 1.0
     c.setFillColor(ORANGE)
     c.roundRect(bx, by, bw, bh, 4.5, stroke=0, fill=1)
     c.setFillColor(WHITE)
@@ -95,7 +89,7 @@ def render_header(c: canvas.Canvas, page: dict) -> float:
 
     # Título principal ao lado do badge (auto-ajuste de fonte se for longo)
     title_str = page["title"]
-    avail_title_w = (logo_x - 62.0) - (bx + bw + 8.0)
+    avail_title_w = (logo_x - 10.0) - (bx + bw + 8.0)
     title_fs = 16.5
     while title_fs > 11.5 and pdfmetrics.stringWidth(title_str, "Sans", title_fs) > avail_title_w:
         title_fs -= 0.5
@@ -104,7 +98,7 @@ def render_header(c: canvas.Canvas, page: dict) -> float:
     c.drawString(bx + bw + 8.0, by + 5.8, title_str)
 
     # Subtítulo da Parte
-    part_y = by - 14.0
+    part_y = by - 13.0
     c.setFillColor(HexColor("#6B7280"))
     c.setFont("SansBold", 8.2)
     c.drawString(MARGIN_X, part_y, page["part"].upper())
@@ -194,23 +188,23 @@ def render_footer_and_next(c: canvas.Canvas, page: dict) -> float:
 
     Retorna o limite inferior disponível para a área do diagrama.
     """
-    footer_y = 18.0
-    logo_w = 31.0
+    footer_y = 14.0
+    logo_w = 50.0
     logo_h = draw_heavyscan_logo(c, MARGIN_X, footer_y, logo_w)
 
     # Texto institucional ao lado da logo HeavyScan
-    tx = MARGIN_X + logo_w + 8.0
+    tx = MARGIN_X + logo_w + 9.0
     c.setFillColor(DARK)
-    c.setFont("SansBold", 8.4)
-    c.drawString(tx, footer_y + 11.0, "HeavyScan  •  AI FDE em 20 páginas")
+    c.setFont("SansBold", 8.5)
+    c.drawString(tx, footer_y + logo_h * 0.56, "HeavyScan  •  AI FDE em 20 páginas")
     c.setFillColor(MUTED)
-    c.setFont("Sans", 7.4)
-    c.drawString(tx, footer_y + 2.0, "Tradução Técnica PT-BR  |  github.com/heavyscan")
+    c.setFont("Sans", 7.5)
+    c.drawString(tx, footer_y + logo_h * 0.18, "Tradução Técnica PT-BR  |  github.com/heavyscan")
 
     # Paginação à direita
     c.setFillColor(MUTED)
-    c.setFont("SansBold", 8.6)
-    c.drawRightString(PAGE_W - MARGIN_X, footer_y + 6.5, f"{page['num']:02d} / 20")
+    c.setFont("SansBold", 8.8)
+    c.drawRightString(PAGE_W - MARGIN_X, footer_y + logo_h * 0.38, f"{page['num']:02d} / 20")
 
     # Linha divisória acima do rodapé
     sep_y = footer_y + logo_h + 6.5

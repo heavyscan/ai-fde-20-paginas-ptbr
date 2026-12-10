@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/heavyscan-logo.svg" width="110" alt="HeavyScan Logo" />
+  <img src="assets/heavyscan-logo.png" width="380" alt="HeavyScan Official Logo" />
 </p>
 
 <h1 align="center">AI FDE em 20 Páginas — Edição PT-BR (HeavyScan)</h1>
@@ -38,7 +38,7 @@ Guia técnico completo **AI FDE (Forward-Deployed Engineer de IA) em 20 Páginas
 
 - **Tradução Técnica Integral (20 Páginas / 100 Seções / 300 Tópicos):** Adaptação fiel para o português brasileiro técnico preservando conceitos essenciais de engenharia de IA aplicada (`AI FDE`, `Harness`, `ADLC`, `KV cache`, `MoE`, `MCP`, `RAG`, `Langfuse`, `Qdrant`, `LangGraph`, `Cedar`, `AgentCore`).
 - **20 Diagramas Vetoriais Nativos (`src/diagrams.py`):** Todos os fluxogramas de controle de agentes, matrizes de avaliação, topologias MCP/RAG, checkpoints duráveis em Postgres e barreiras de segurança renderizados diretamente em primitivas vetoriais nítidas (texto 100% selecionável e pesquisável).
-- **Identidade Visual HeavyScan Vetorial:** Renderização vetorial nativa da marca **HeavyScan (`HS`)** em gradiente `#39D353 → #38BDF8` no cabeçalho e rodapé editorial de todas as páginas, além do arquivo fonte [`assets/heavyscan-logo.svg`](./assets/heavyscan-logo.svg).
+- **Identidade Visual Oficial HeavyScan:** Inserção da logo oficial padrão **HeavyScan** ([`assets/heavyscan-logo.png`](./assets/heavyscan-logo.png) e [`assets/heavyscan-logo-badge.png`](./assets/heavyscan-logo-badge.png)) em alta definição no cabeçalho e no rodapé editorial de todas as 20 páginas.
 - **Sumário Completo das 4 Partes do Guia:**
   - **Parte 1 — Fundamentos & Roteiro (Págs. 01–02):** Roteiro prático de 3 semanas e atribuições técnicas/humanas do Forward-Deployed Engineer.
   - **Parte 2 — Semana 1: Construção (Págs. 03–09):** Primeiro loop de agente, orçamento de tokens e custos de LLMs, fronteira de Pareto e METR, separação Modelo vs. Harness, agentes de codificação (`AGENTS.md` / `CLAUDE.md`), inferência local (`Ollama` / `vLLM`) e engenharia de harness.
@@ -55,7 +55,8 @@ ai-fde-20-paginas-ptbr/
 ├── generate_pdf.py                    # CLI principal de compilação vetorial (ReportLab + fontes UTF-8)
 ├── requirements.txt                   # Dependências Python enxutas (reportlab>=4.0.0)
 ├── assets/
-│   └── heavyscan-logo.svg             # Ativo vetorial oficial da logo HeavyScan
+│   ├── heavyscan-logo.png             # Logo oficial padrão HeavyScan (arte completa em alta resolução)
+│   └── heavyscan-logo-badge.png       # Emblema oficial HeavyScan enquadrado para cabeçalho e rodapé do PDF
 ├── src/
 │   ├── __init__.py                    # Inicialização do pacote gerador
 │   ├── pages_data.py                  # Base estruturada das 20 páginas traduzidas em PT-BR
@@ -87,7 +88,7 @@ ai-fde-20-paginas-ptbr/
 
 #### 📦 Consumo por Componente da Arquitetura
 - **Motor Vetorial PDF (`generate_pdf.py` + `ReportLab`):** ~38 MB a ~55 MB de RAM durante a compilação completa das 20 páginas (~0.4s de execução em CPU, 0 MB de VRAM).
-- **Módulo de Dados & Diagramas (`src/pages_data.py` + `src/diagrams.py`):** < 10 MB de RAM em memória de processo; artefato final `AI-FDE-em-20-Paginas-PTBR.pdf` com ~366 KB.
+- **Módulo de Dados & Diagramas (`src/pages_data.py` + `src/diagrams.py`):** < 15 MB de RAM em memória de processo; artefato final `AI-FDE-em-20-Paginas-PTBR.pdf` com ~2.8 MB.
 - **Renderizador Opcional de Previews PNG (`pdftoppm` / `Pillow`):** ~80 MB a ~140 MB de RAM apenas ao exportar lâminas rasterizadas em alta resolução.
 
 #### 🛠️ Dependências de Software
@@ -109,7 +110,7 @@ ai-fde-20-paginas-ptbr/
 
 #### 📦 Resource Usage by Architecture Component
 - **Vector PDF Engine (`generate_pdf.py` + `ReportLab`):** ~38 MB to ~55 MB RAM while compiling all 20 pages (~0.4s CPU runtime, 0 MB VRAM).
-- **Translation & Flowchart Modules (`src/pages_data.py` + `src/diagrams.py`):** < 10 MB in-process memory footprint; compiled `AI-FDE-em-20-Paginas-PTBR.pdf` output is ~366 KB.
+- **Translation & Flowchart Modules (`src/pages_data.py` + `src/diagrams.py`):** < 15 MB in-process memory footprint; compiled `AI-FDE-em-20-Paginas-PTBR.pdf` output is ~2.8 MB.
 - **Optional PNG Preview Renderer (`pdftoppm` / `Pillow`):** ~80 MB to ~140 MB RAM only when exporting high-DPI PNG showcase spreads.
 
 #### 🛠️ Software Dependencies
@@ -150,7 +151,7 @@ python3 generate_pdf.py -o ./dist/AI-FDE-HeavyScan-PTBR.pdf
 Saída esperada:
 
 ```text
-[OK] PDF gerado com sucesso: AI-FDE-em-20-Paginas-PTBR.pdf (20 páginas, 366.2 KB)
+[OK] PDF gerado com sucesso: AI-FDE-em-20-Paginas-PTBR.pdf (20 páginas, 2839.3 KB)
 ```
 
 ---

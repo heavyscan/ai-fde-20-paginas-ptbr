@@ -4,7 +4,9 @@ Draws the HeavyScan dot-matrix vector logo and all 20 technical flowcharts
 using pure ReportLab vector primitives.
 """
 
+import os
 from reportlab.lib.colors import Color, HexColor
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 
 ORANGE = HexColor("#EE5E1A")
@@ -51,82 +53,50 @@ def _interp_hs_color(t: float) -> Color:
     return Color(r, g, b)
 
 
-def draw_heavyscan_logo(c, x: float, y: float, width: float) -> float:
-    """Draw the official HeavyScan HS vector badge at (x, y) bottom-left.
+_LOGO_READER_CACHE = {}
 
-    Aspect ratio is 180:120 (3:2). Returns the height drawn.
+
+def _get_official_logo_reader() -> ImageReader:
+    """Load and cache the official HeavyScan emblem PNG."""
+    if "badge" not in _LOGO_READER_CACHE:
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        candidates = [
+            os.path.join(base_dir, "assets", "heavyscan-logo-badge.png"),
+            os.path.join(base_dir, "assets", "heavyscan-logo.png"),
+        ]
+        for path in candidates:
+            if os.path.exists(path):
+                img = ImageReader(path)
+                iw, ih = img.getSize()
+                _LOGO_READER_CACHE["badge"] = (img, float(iw), float(ih))
+                break
+        else:
+            raise FileNotFoundError("Logo oficial HeavyScan não encontrada em assets/.")
+    return _LOGO_READER_CACHE["badge"]
+
+
+def draw_heavyscan_logo(c, x: float, y: float, width: float) -> float:
+    """Draw the official HeavyScan artwork badge inside a rounded dark frame at (x, y).
+
+    Preserves the exact aspect ratio of heavyscan-logo-badge.png and returns height drawn.
     """
-    scale = width / 180.0
-    height = 120.0 * scale
+    img, iw, ih = _get_official_logo_reader()
+    height = width * (ih / iw)
+    radius = min(width, height) * 0.14
 
     c.saveState()
-    c.translate(x, y)
+    # Clip image cleanly inside rounded rectangle
+    clip_path = c.beginPath()
+    clip_path.roundRect(x, y, width, height, radius)
+    c.clipPath(clip_path, stroke=0, fill=0)
+    c.drawImage(img, x, y, width=width, height=height, preserveAspectRatio=True, mask="auto")
+    c.restoreState()
 
-    # Outer dark navy badge (SVG: x=3, y=3, w=174, h=114, rx=22)
-    c.setFillColor(HS_BG)
-    c.setStrokeColor(HS_STROKE)
-    c.setLineWidth(3.0 * scale)
-    c.roundRect(
-        3.0 * scale,
-        3.0 * scale,
-        174.0 * scale,
-        114.0 * scale,
-        22.0 * scale,
-        stroke=1,
-        fill=1,
-    )
-
-    # Inner glowing border (SVG: x=7, y=7, w=166, h=106, rx=18)
-    c.setStrokeColor(Color(HS_CYAN[0], HS_CYAN[1], HS_CYAN[2], alpha=0.40))
-    c.setLineWidth(1.5 * scale)
-    c.roundRect(
-        7.0 * scale,
-        7.0 * scale,
-        166.0 * scale,
-        106.0 * scale,
-        18.0 * scale,
-        stroke=1,
-        fill=0,
-    )
-
-    # Dot-matrix H and S (SVG top-down y converted to ReportLab bottom-up y)
-    for rx_raw, ry_raw in _HS_CELLS_RAW:
-        svg_x = rx_raw - 752.0
-        svg_y = ry_raw - 96.0
-        rl_x = svg_x * scale
-        rl_y = (120.0 - svg_y - 11.0) * scale
-
-        # Linear gradient factor from top-left to bottom-right
-        tx = (rx_raw - 770.0) / 130.0
-        ty = (ry_raw - 112.0) / 78.0
-        t = 0.55 * tx + 0.45 * ty
-
-        # Subtle glow halo
-        glow_col = _interp_hs_color(t)
-        c.setFillColor(Color(glow_col.red, glow_col.green, glow_col.blue, alpha=0.18))
-        pad = 1.4 * scale
-        c.roundRect(
-            rl_x - pad,
-            rl_y - pad,
-            11.0 * scale + 2 * pad,
-            11.0 * scale + 2 * pad,
-            3.0 * scale,
-            stroke=0,
-            fill=1,
-        )
-
-        # Crisp pixel cell
-        c.setFillColor(glow_col)
-        c.roundRect(
-            rl_x,
-            rl_y,
-            11.0 * scale,
-            11.0 * scale,
-            2.2 * scale,
-            stroke=0,
-            fill=1,
-        )
-
+    # Crisp dark-cyan cyber border framing the artwork
+    c.saveState()
+    c.setStrokeColor(HexColor("#0EA5E9"))
+    c.setLineWidth(0.65)
+    c.roundRect(x, y, width, height, radius, stroke=1, fill=0)
     c.restoreState()
     return height
 
